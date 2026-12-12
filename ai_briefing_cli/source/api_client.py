@@ -15,3 +15,10 @@ def get_coordinates(city_name:str) -> tuple[float, float]:
 
 
     url = f"{base_url}?{params}" # Construct the full URL with the query parameters
+
+    #Handling errors that may occur during the api request
+    try:
+        with urlopen(url, timeout=10) as response:
+            data = json.loads(response.read().decode("utf-8"))
+            reslts = data.get("results", [])
+            
