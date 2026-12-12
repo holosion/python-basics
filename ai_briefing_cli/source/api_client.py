@@ -20,5 +20,13 @@ def get_coordinates(city_name:str) -> tuple[float, float]:
     try:
         with urlopen(url, timeout=10) as response:
             data = json.loads(response.read().decode("utf-8"))
-            reslts = data.get("results", [])
-            
+            results = data.get("results", [])
+            if  not results:
+                return None
+
+            location = results[0]
+            latitude = float(location["latitude"])
+            longitude = float(location["longitude"])
+            return(latitude, longitude)
+    except(HTTPError, URLError, TimeoutError, KeyError, ValueError):
+        return None
