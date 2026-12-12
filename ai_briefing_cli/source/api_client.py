@@ -10,4 +10,8 @@ def get_coordinates(city_name:str) -> tuple[float, float]:
 
     # creating parameters for the api request
     params = urlencode({"name": city_name,"count": 1})
-    
+
+
+
+
+    url = f"{base_url}?{params}" # Construct the full URL with the query parameters
